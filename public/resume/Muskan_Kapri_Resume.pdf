@@ -1,0 +1,91 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 6128 >>
+stream
+BT /F2 20 Tf 0.06 0.09 0.16 rg 1 0 0 1 42 795 Tm (Muskan L. Kapri) Tj ET
+BT /F1 10 Tf 0.25 0.32 0.42 rg 1 0 0 1 42 779 Tm (Information Technology Engineering Student | Full-Stack Developer | AI Enthusiast) Tj ET
+BT /F1 8.8 Tf 0.32 0.38 0.48 rg 1 0 0 1 42 766 Tm (Mumbai, India | kaprimuskan6@gmail.com | +91 9920894980 | github.com/Muskannn03) Tj ET
+BT /F2 10 Tf 0.14 0.35 0.78 rg 1 0 0 1 42 752 Tm (SUMMARY) Tj ET
+0.78 0.82 0.88 RG 0.6 w 42 748 m 553 748 l S
+BT /F1 9.2 Tf 0.1 0.12 0.16 rg 1 0 0 1 42 736 Tm (Information Technology undergraduate with hands-on experience in full-stack web development using) Tj ET
+BT /F1 9.2 Tf 0.1 0.12 0.16 rg 1 0 0 1 42 724 Tm (React, Next.js, Node.js, Spring Boot, and PostgreSQL. Passionate about building responsive web) Tj ET
+BT /F1 9.2 Tf 0.1 0.12 0.16 rg 1 0 0 1 42 712 Tm (applications, integrating AI capabilities, and solving real-world problems.) Tj ET
+BT /F2 10 Tf 0.14 0.35 0.78 rg 1 0 0 1 42 686 Tm (EDUCATION) Tj ET
+0.78 0.82 0.88 RG 0.6 w 42 682 m 553 682 l S
+BT /F2 9.5 Tf 0.1 0.12 0.16 rg 1 0 0 1 42 670 Tm (Thakur College of Engineering and Technology, Mumbai - B.E. Information Technology) Tj ET
+BT /F1 9 Tf 0.35 0.4 0.5 rg 1 0 0 1 490 670 Tm (Expected 2028) Tj ET
+BT /F1 9 Tf 0.1 0.12 0.16 rg 1 0 0 1 42 658 Tm (Current CGPA: 8.73/10  |  12th \(HSC\): 71.33%  |  10th \(SSC\): 82.20%) Tj ET
+BT /F1 9 Tf 0.1 0.12 0.16 rg 1 0 0 1 42 646 Tm (Relevant Coursework: Data Structures, Object-Oriented Programming, DBMS, Web Development) Tj ET
+BT /F2 10 Tf 0.14 0.35 0.78 rg 1 0 0 1 42 624 Tm (TECHNICAL SKILLS) Tj ET
+0.78 0.82 0.88 RG 0.6 w 42 620 m 553 620 l S
+BT /F2 9 Tf 0.1 0.12 0.16 rg 1 0 0 1 42 608 Tm (Languages:) Tj ET
+BT /F1 9 Tf 0.1 0.12 0.16 rg 1 0 0 1 142 608 Tm (C, Java, JavaScript, TypeScript, HTML5, CSS3) Tj ET
+BT /F2 9 Tf 0.1 0.12 0.16 rg 1 0 0 1 42 596 Tm (Frontend & Backend:) Tj ET
+BT /F1 9 Tf 0.1 0.12 0.16 rg 1 0 0 1 142 596 Tm (React.js, Next.js, Angular, Node.js, Express.js, Spring Boot) Tj ET
+BT /F2 9 Tf 0.1 0.12 0.16 rg 1 0 0 1 42 584 Tm (Databases & Tools:) Tj ET
+BT /F1 9 Tf 0.1 0.12 0.16 rg 1 0 0 1 142 584 Tm (PostgreSQL, MySQL, MongoDB, Prisma, Git, GitHub, VS Code, AWS, Docker) Tj ET
+BT /F2 9 Tf 0.1 0.12 0.16 rg 1 0 0 1 42 572 Tm (Design & Other:) Tj ET
+BT /F1 9 Tf 0.1 0.12 0.16 rg 1 0 0 1 142 572 Tm (Figma, Canva, REST API Development, Responsive Web Design, Agile, AI Integration) Tj ET
+BT /F2 10 Tf 0.14 0.35 0.78 rg 1 0 0 1 42 546 Tm (PROFESSIONAL EXPERIENCE) Tj ET
+0.78 0.82 0.88 RG 0.6 w 42 542 m 553 542 l S
+BT /F2 9.5 Tf 0.1 0.12 0.16 rg 1 0 0 1 42 530 Tm (Sugamaya - Frontend Developer Intern) Tj ET
+BT /F1 9 Tf 0.35 0.4 0.5 rg 1 0 0 1 514 530 Tm (1 Month) Tj ET
+BT /F1 9 Tf 0.1 0.12 0.16 rg 1 0 0 1 48 518 Tm (- Developed and optimized responsive user interface components using modern frontend technologies.) Tj ET
+BT /F1 9 Tf 0.1 0.12 0.16 rg 1 0 0 1 48 506.5 Tm (- Improved user engagement and website performance through frontend enhancements.) Tj ET
+BT /F1 9 Tf 0.1 0.12 0.16 rg 1 0 0 1 48 495 Tm (- Collaborated with team members to translate design mockups into clean, functional interfaces.) Tj ET
+BT /F1 9 Tf 0.1 0.12 0.16 rg 1 0 0 1 48 483.5 Tm (- Ensured cross-device compatibility and responsive layouts.) Tj ET
+BT /F2 10 Tf 0.14 0.35 0.78 rg 1 0 0 1 42 458 Tm (PROJECTS) Tj ET
+0.78 0.82 0.88 RG 0.6 w 42 454 m 553 454 l S
+BT /F2 9.2 Tf 0.1 0.12 0.16 rg 1 0 0 1 42 442 Tm (Adarsh Engineering Website | HTML, CSS, JavaScript, Node.js, Nodemailer) Tj ET
+BT /F1 8.8 Tf 0.1 0.12 0.16 rg 1 0 0 1 48 430.5 Tm (- Developed a responsive corporate website with service/project showcases and Nodemailer contact pipeline.) Tj ET
+BT /F2 9.2 Tf 0.1 0.12 0.16 rg 1 0 0 1 42 417.5 Tm (Dr. Arpit Sohane - Doctor Portfolio | HTML, CSS, JavaScript, Node.js) Tj ET
+BT /F1 8.8 Tf 0.1 0.12 0.16 rg 1 0 0 1 48 406 Tm (- Built a bilingual \(English/Hindi\) medical specialist portfolio and OPD appointment-booking application.) Tj ET
+BT /F2 9.2 Tf 0.1 0.12 0.16 rg 1 0 0 1 42 393 Tm (SmartLink Hub | HTML, CSS, JavaScript, Node.js, MySQL) Tj ET
+BT /F1 8.8 Tf 0.1 0.12 0.16 rg 1 0 0 1 48 381.5 Tm (- Engineered a full-stack link management platform with full CRUD operations backed by MySQL.) Tj ET
+BT /F2 9.2 Tf 0.1 0.12 0.16 rg 1 0 0 1 42 368.5 Tm (AISA - AI Student Agent | Next.js, TypeScript, PostgreSQL, Prisma, Ollama \(Ongoing\)) Tj ET
+BT /F1 8.8 Tf 0.1 0.12 0.16 rg 1 0 0 1 48 357 Tm (- Building an AI assistant with Ollama local inference, conversational memory, RAG, and real-time streaming.) Tj ET
+BT /F2 9.2 Tf 0.1 0.12 0.16 rg 1 0 0 1 42 344 Tm (BACHAT - Personal Finance & Budget System | Angular, Spring Boot, PostgreSQL \(Ongoing\)) Tj ET
+BT /F1 8.8 Tf 0.1 0.12 0.16 rg 1 0 0 1 48 332.5 Tm (- Developing a centralized finance tracker with REST APIs, category budgets, and savings goal analytics.) Tj ET
+BT /F2 10 Tf 0.14 0.35 0.78 rg 1 0 0 1 42 305.5 Tm (EXTRACURRICULAR ACTIVITIES) Tj ET
+0.78 0.82 0.88 RG 0.6 w 42 301.5 m 553 301.5 l S
+BT /F2 9.2 Tf 0.1 0.12 0.16 rg 1 0 0 1 42 289.5 Tm (ACM-TCET - Sponsorship and PR Marketing Working Committee Member) Tj ET
+BT /F1 8.8 Tf 0.1 0.12 0.16 rg 1 0 0 1 48 278 Tm (- Managed public relations, outreach strategies, and corporate sponsorships for technical events.) Tj ET
+BT /F2 9.2 Tf 0.1 0.12 0.16 rg 1 0 0 1 42 265.5 Tm (ISTE TCET Student Chapter - Creative and Technical Team Member) Tj ET
+BT /F1 8.8 Tf 0.1 0.12 0.16 rg 1 0 0 1 48 254 Tm (- Designed creative graphics, managed event web pages, and coordinated technical workshops.) Tj ET
+BT /F2 10 Tf 0.14 0.35 0.78 rg 1 0 0 1 42 232 Tm (CERTIFICATIONS) Tj ET
+0.78 0.82 0.88 RG 0.6 w 42 228 m 553 228 l S
+BT /F1 9 Tf 0.1 0.12 0.16 rg 1 0 0 1 42 216 Tm (- Google UX Design Professional Certificate - Coursera \(August 2025\)) Tj ET
+BT /F1 9 Tf 0.1 0.12 0.16 rg 1 0 0 1 42 204.5 Tm (- Full Stack Web Development - IIT Guwahati / 1Stop \(January - February 2025\)) Tj ET
+BT /F1 9 Tf 0.1 0.12 0.16 rg 1 0 0 1 42 193 Tm (- Java Training - Spoken Tutorial, IIT Bombay \(March 2025\) | Score: 87.50%) Tj ET
+BT /F1 9 Tf 0.1 0.12 0.16 rg 1 0 0 1 42 181.5 Tm (- Social Media and Digital Marketing Fundamentals \(December 2025\)) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+6576
+%%EOF
