@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Calendar, Download, ExternalLink, Eye, FileText } from "lucide-react";
 import { experiences } from "@/data/portfolio";
@@ -9,29 +9,31 @@ import {
   PdfDocumentPreview,
   PdfPreviewModal,
 } from "@/components/ui/PdfPreviewModal";
-import { AnimatedDivider, editorialEase } from "@/components/ui/MotionPrimitives";
+import {
+  editorialEase,
+  ScrollTimelineTrack,
+} from "@/components/ui/MotionPrimitives";
 
 export function ExperienceSection() {
   const [selectedDoc, setSelectedDoc] = useState<PdfDocumentPreview | null>(null);
+  const timelineRef = useRef<HTMLDivElement>(null);
 
   return (
     <section
       id="experience"
       className="mx-auto max-w-6xl px-5 py-20 sm:px-6 sm:py-24 lg:px-8"
     >
-      <AnimatedDivider className="mb-14" />
-
       <SectionHeading
         identifier="03 / EXPERIENCE"
         title="Experience That Shapes Me."
         description="Industry experience delivering responsive user interfaces and collaborating across frontend design and engineering."
       />
 
-      <div className="mt-12 space-y-8">
+      <div ref={timelineRef} className="relative mt-12 space-y-8">
         {experiences.map((exp, index) => (
           <motion.article
             key={exp.id}
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{
@@ -39,10 +41,10 @@ export function ExperienceSection() {
               delay: index * 0.08,
               ease: editorialEase,
             }}
-            className="grid gap-8 border-t border-b border-[var(--border)] py-8 lg:grid-cols-12"
+            className="neu-surface grid gap-8 p-6 sm:p-8 lg:grid-cols-12"
           >
             {/* Left Meta & Certificate Column */}
-            <div className="space-y-5 lg:col-span-5 lg:border-r lg:border-[var(--border)] lg:pr-8">
+            <div className="space-y-5 lg:col-span-5">
               <div>
                 <div className="flex flex-wrap items-center gap-2 font-mono-code text-xs">
                   <span className="font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
@@ -62,7 +64,7 @@ export function ExperienceSection() {
                   </p>
                 ) : null}
 
-                <div className="mt-4 inline-flex items-center gap-2 border border-[var(--border)] bg-[var(--bg-secondary)] px-3 py-1.5 font-mono-code text-xs text-[var(--text-primary)]">
+                <div className="neu-inset-sm mt-4 inline-flex items-center gap-2 rounded-xl px-3.5 py-2 font-mono-code text-xs text-[var(--text-primary)]">
                   <Calendar className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
                   <span>
                     {exp.duration}
@@ -72,7 +74,7 @@ export function ExperienceSection() {
               </div>
 
               {exp.certificatePdfPath ? (
-                <div className="border border-[var(--border)] bg-[var(--bg-card)] p-4">
+                <div className="neu-inset p-4">
                   <div className="flex items-center gap-2 font-mono-code text-[11px] font-medium tracking-wider uppercase text-[var(--accent-secondary)]">
                     <FileText className="h-3.5 w-3.5" />
                     <span>Official Internship Letter</span>
@@ -80,7 +82,7 @@ export function ExperienceSection() {
                   <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
                     Issued by {exp.organizationNote || exp.company}.
                   </p>
-                  <div className="mt-3.5 flex flex-wrap items-center gap-2">
+                  <div className="mt-3.5 flex flex-wrap items-center gap-2.5">
                     <button
                       type="button"
                       onClick={() =>
@@ -93,7 +95,7 @@ export function ExperienceSection() {
                           driveUrl: exp.certificateDriveUrl,
                         })
                       }
-                      className="inline-flex items-center gap-1.5 bg-[var(--text-primary)] px-3 py-1.5 text-xs font-medium text-[var(--bg-primary)] transition-opacity hover:opacity-90"
+                      className="neu-btn-accent inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold"
                     >
                       <Eye className="h-3.5 w-3.5" />
                       <span>Preview PDF</span>
@@ -102,7 +104,7 @@ export function ExperienceSection() {
                     <a
                       href={exp.certificatePdfPath}
                       download
-                      className="inline-flex items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)]"
+                      className="neu-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[var(--text-primary)]"
                     >
                       <Download className="h-3.5 w-3.5" />
                       <span>Download</span>
@@ -113,7 +115,7 @@ export function ExperienceSection() {
                         href={exp.certificateDriveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--accent-primary)]"
                       >
                         <ExternalLink className="h-3.5 w-3.5" />
                         <span>Drive</span>
@@ -124,26 +126,43 @@ export function ExperienceSection() {
               ) : null}
             </div>
 
-            {/* Right Responsibilities & Focus */}
+            {/* Right Responsibilities with Scroll-Driven Timeline Track */}
             <div className="flex flex-col justify-between lg:col-span-7">
               <div>
                 <h4 className="mb-4 font-mono-code text-[11px] font-medium tracking-[0.15em] uppercase text-[var(--text-muted)]">
                   Responsibilities &amp; Impact
                 </h4>
-                <ul className="space-y-3.5">
-                  {exp.responsibilities.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-3 text-[15px] leading-relaxed text-[var(--text-secondary)]"
-                    >
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-[var(--accent-primary)]" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div className="relative pl-6">
+                  <ScrollTimelineTrack
+                    containerRef={timelineRef}
+                    className="left-1.5"
+                  />
+                  <ul className="space-y-4">
+                    {exp.responsibilities.map((item, rIdx) => (
+                      <motion.li
+                        key={item}
+                        initial={{ opacity: 0, x: -10 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true, margin: "-50px" }}
+                        transition={{
+                          duration: 0.4,
+                          delay: rIdx * 0.07,
+                          ease: editorialEase,
+                        }}
+                        className="relative flex items-start gap-3 text-[15px] leading-relaxed text-[var(--text-secondary)]"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="absolute top-2 -left-[21px] h-2 w-2 rounded-full border-2 border-[var(--accent-primary)] bg-[var(--bg-primary)]"
+                        />
+                        <span>{item}</span>
+                      </motion.li>
+                    ))}
+                  </ul>
+                </div>
               </div>
 
-              <div className="mt-8 border-t border-[var(--border)] pt-5">
+              <div className="mt-8 pt-2">
                 <p className="mb-2.5 font-mono-code text-[10px] tracking-[0.15em] uppercase text-[var(--text-muted)]">
                   Focus Areas
                 </p>
@@ -151,7 +170,7 @@ export function ExperienceSection() {
                   {exp.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="border border-[var(--border)] bg-[var(--bg-card)] px-2.5 py-1 font-mono-code text-xs text-[var(--text-primary)]"
+                      className="neu-inset-sm rounded-lg px-3 py-1 font-mono-code text-xs text-[var(--text-primary)]"
                     >
                       {tech}
                     </span>

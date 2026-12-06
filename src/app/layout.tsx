@@ -1,13 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Plus_Jakarta_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Outfit, Plus_Jakarta_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { siteConfig } from "@/data/portfolio";
 
-const fraunces = Fraunces({
+const outfit = Outfit({
   subsets: ["latin"],
-  variable: "--font-fraunces",
-  style: ["normal", "italic"],
+  variable: "--font-outfit",
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
@@ -28,8 +27,8 @@ const ibmMono = IBM_Plex_Mono({
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F6F3EC" },
-    { media: "(prefers-color-scheme: dark)", color: "#141210" },
+    { media: "(prefers-color-scheme: light)", color: "#E6E9EF" },
+    { media: "(prefers-color-scheme: dark)", color: "#232730" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -83,10 +82,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`light ${fraunces.variable} ${jakarta.variable} ${ibmMono.variable}`}
+      className={`light ${outfit.variable} ${jakarta.variable} ${ibmMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen antialiased selection:bg-[#B84A2E]/20 selection:text-[#B84A2E]">
+      <body className="min-h-screen antialiased selection:bg-[#4F6AF5]/20 selection:text-[#4F6AF5]">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

@@ -35,7 +35,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[80] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
           onClick={onClose}
         >
           <motion.div
@@ -44,23 +44,23 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             transition={{ duration: 0.22 }}
             onClick={(e) => e.stopPropagation()}
-            className="editorial-sheet relative max-h-[90vh] w-full max-w-3xl overflow-y-auto p-6 shadow-2xl sm:p-8"
+            className="neu-surface relative max-h-[90vh] w-full max-w-3xl overflow-y-auto p-6 sm:p-8"
           >
             {/* Header */}
-            <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] pb-5">
+            <div className="flex items-start justify-between gap-4 pb-5">
               <div>
                 <div className="mb-2 flex flex-wrap items-center gap-2 font-mono-code text-xs">
                   <span className="font-semibold text-[var(--accent-primary)]">
                     PROJECT {project.number}
                   </span>
                   <span className="text-[var(--text-muted)]">·</span>
-                  <span className="text-[var(--text-secondary)]">
+                  <span className="neu-inset-sm rounded-full px-2.5 py-0.5 text-[11px] text-[var(--text-secondary)]">
                     {project.status}
                   </span>
                 </div>
                 <h3
                   id={`modal-title-${project.id}`}
-                  className="font-display text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl"
+                  className="font-display text-2xl font-bold text-[var(--text-primary)] sm:text-3xl"
                 >
                   {project.title}
                 </h3>
@@ -73,14 +73,14 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close project details"
-                className="flex h-9 w-9 shrink-0 items-center justify-center border border-[var(--border)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                className="neu-btn flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             {/* Preview */}
-            <div className="mt-6">
+            <div className="mt-2">
               <ProjectPreview project={project} />
             </div>
 
@@ -99,11 +99,11 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               <h4 className="font-mono-code text-[11px] font-medium tracking-[0.15em] uppercase text-[var(--text-muted)]">
                 Key Features
               </h4>
-              <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
+              <ul className="mt-3 grid gap-3 sm:grid-cols-2">
                 {project.features.map((feature) => (
                   <li
                     key={feature}
-                    className="flex items-start gap-2.5 border border-[var(--border)] bg-[var(--bg-secondary)] p-3 text-sm text-[var(--text-secondary)]"
+                    className="neu-inset-sm flex items-start gap-2.5 rounded-xl p-3 text-sm text-[var(--text-secondary)]"
                   >
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-secondary)]" />
                     <span>{feature}</span>
@@ -121,7 +121,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 {project.technologies.map((tech) => (
                   <span
                     key={tech}
-                    className="border border-[var(--border)] bg-[var(--bg-secondary)] px-3 py-1 font-mono-code text-xs font-medium text-[var(--text-primary)]"
+                    className="neu-surface-sm rounded-lg px-3 py-1 font-mono-code text-xs font-medium text-[var(--text-primary)]"
                   >
                     {tech}
                   </span>
@@ -130,14 +130,14 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
 
             {/* Actions */}
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-5">
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-3 pt-3">
               <div className="flex flex-wrap items-center gap-3">
                 {project.liveUrl ? (
                   <a
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="editorial-offset-btn inline-flex items-center gap-2 border border-[var(--text-primary)] bg-[var(--text-primary)] px-4 py-2 text-sm font-medium text-[var(--bg-primary)]"
+                    className="neu-btn-accent inline-flex items-center gap-2 px-4 py-2 text-sm font-medium"
                   >
                     <ExternalLink className="h-4 w-4" />
                     <span>Visit Live Site</span>
@@ -149,26 +149,18 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-4 py-2 text-sm font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
+                    className="neu-btn inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[var(--text-primary)]"
                   >
                     <Github className="h-4 w-4" />
                     <span>View Source</span>
                   </a>
-                ) : (
-                  <span
-                    title="Configure githubUrl in src/data/portfolio.ts"
-                    className="inline-flex items-center gap-2 border border-dashed border-[var(--border)] px-3.5 py-2 font-mono-code text-xs text-[var(--text-muted)]"
-                  >
-                    <Github className="h-3.5 w-3.5" />
-                    <span>Repository Link Pending</span>
-                  </span>
-                )}
+                ) : null}
               </div>
 
               <button
                 type="button"
                 onClick={onClose}
-                className="border border-[var(--border)] px-4 py-2 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                className="neu-btn px-4 py-2 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               >
                 Close
               </button>

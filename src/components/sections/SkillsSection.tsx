@@ -5,7 +5,26 @@ import { motion } from "framer-motion";
 import { skillCategories, SkillCategoryId } from "@/data/portfolio";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TechIcon } from "@/components/ui/TechIcon";
-import { AnimatedDivider, editorialEase } from "@/components/ui/MotionPrimitives";
+import { editorialEase } from "@/components/ui/MotionPrimitives";
+
+const tokenListVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.035,
+    },
+  },
+};
+
+const tokenItemVariants = {
+  hidden: { opacity: 0, y: 10, scale: 0.96 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.35, ease: editorialEase },
+  },
+};
 
 export function SkillsSection() {
   const [selectedCategory, setSelectedCategory] = useState<SkillCategoryId | "all">("all");
@@ -20,8 +39,6 @@ export function SkillsSection() {
       id="skills"
       className="mx-auto max-w-6xl px-5 py-20 sm:px-6 sm:py-24 lg:px-8"
     >
-      <AnimatedDivider className="mb-14" />
-
       <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
         <SectionHeading
           identifier="02 / TECHNOLOGIES"
@@ -29,21 +46,21 @@ export function SkillsSection() {
           description="Languages, frameworks, databases, and engineering tooling I use to take products from architecture to deployment."
         />
 
-        {/* Filter Tabs */}
+        {/* Recessed Track Filter Tabs */}
         <div
           role="tablist"
           aria-label="Filter technologies by category"
-          className="flex flex-wrap gap-1.5"
+          className="neu-inset-sm flex flex-wrap gap-1.5 rounded-2xl p-1.5"
         >
           <button
             type="button"
             role="tab"
             aria-selected={selectedCategory === "all"}
             onClick={() => setSelectedCategory("all")}
-            className={`px-3 py-1.5 font-mono-code text-xs font-medium transition-colors ${
+            className={`rounded-xl px-3.5 py-1.5 font-mono-code text-xs font-medium transition-all ${
               selectedCategory === "all"
-                ? "border border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-primary)]"
-                : "border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                ? "neu-surface-sm text-[var(--accent-primary)]"
+                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             }`}
           >
             All
@@ -55,10 +72,10 @@ export function SkillsSection() {
               role="tab"
               aria-selected={selectedCategory === category.id}
               onClick={() => setSelectedCategory(category.id)}
-              className={`px-3 py-1.5 font-mono-code text-xs font-medium transition-colors ${
+              className={`rounded-xl px-3.5 py-1.5 font-mono-code text-xs font-medium transition-all ${
                 selectedCategory === category.id
-                  ? "border border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-primary)]"
-                  : "border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                  ? "neu-surface-sm text-[var(--accent-primary)]"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               }`}
             >
               {category.label}
@@ -67,13 +84,13 @@ export function SkillsSection() {
         </div>
       </div>
 
-      {/* Ruled Specification Rows */}
-      <div className="mt-12 border-t border-[var(--border)]">
+      {/* Tactile Neumorphic Category Sheets */}
+      <div className="mt-12 space-y-5">
         {visibleCategories.map((category, idx) => (
           <motion.div
             key={category.id}
             layout
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{
@@ -81,29 +98,35 @@ export function SkillsSection() {
               delay: idx * 0.04,
               ease: editorialEase,
             }}
-            className="grid gap-6 border-b border-[var(--border)] py-7 lg:grid-cols-12 lg:items-center"
+            className="neu-surface grid gap-6 p-6 lg:grid-cols-12 lg:items-center"
           >
             <div className="lg:col-span-4">
-              <div className="flex items-baseline gap-3">
-                <span className="font-mono-code text-xs text-[var(--accent-primary)]">
+              <div className="flex items-center gap-3">
+                <span className="neu-inset-sm flex h-8 w-8 items-center justify-center rounded-lg font-mono-code text-xs font-semibold text-[var(--accent-primary)]">
                   0{skillCategories.findIndex((c) => c.id === category.id) + 1}
                 </span>
                 <h3 className="font-display text-xl font-semibold text-[var(--text-primary)]">
                   {category.label}
                 </h3>
               </div>
-              <p className="mt-1.5 pl-7 text-xs leading-relaxed text-[var(--text-secondary)]">
+              <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
                 {category.description}
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-2.5 lg:col-span-8">
+            <motion.div
+              variants={tokenListVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-50px" }}
+              className="flex flex-wrap gap-3 lg:col-span-8"
+            >
               {category.items.map((skill) => (
                 <motion.div
                   key={`${category.id}-${skill.name}`}
+                  variants={tokenItemVariants}
                   whileHover={{ y: -2 }}
-                  transition={{ duration: 0.16 }}
-                  className="group flex items-center gap-2.5 border border-[var(--border)] bg-[var(--bg-card)] px-3.5 py-2.5 transition-colors hover:border-[var(--accent-primary)]"
+                  className="neu-btn group flex items-center gap-2.5 rounded-xl px-4 py-2.5"
                 >
                   <span className="shrink-0 transition-transform duration-200 group-hover:scale-110">
                     <TechIcon iconKey={skill.iconKey} className="h-4 w-4" />
@@ -113,7 +136,7 @@ export function SkillsSection() {
                   </span>
                 </motion.div>
               ))}
-            </div>
+            </motion.div>
           </motion.div>
         ))}
       </div>

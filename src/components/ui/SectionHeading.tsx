@@ -26,17 +26,17 @@ export function SectionHeading({
       className={align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-3xl"}
     >
       <div
-        className={`mb-3 flex items-center gap-3 ${
-          align === "center" ? "justify-center" : ""
+        className={`mb-4 inline-flex items-center gap-2.5 rounded-full px-3.5 py-1.5 neu-inset-sm ${
+          align === "center" ? "mx-auto" : ""
         }`}
       >
+        <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-primary)]" />
         <span className="font-mono-code text-[11px] font-medium tracking-[0.16em] uppercase text-[var(--accent-primary)]">
           {identifier}
         </span>
-        <span className="h-px w-8 bg-[var(--border-strong)]" />
       </div>
 
-      <h2 className="section-display-title font-display font-semibold text-[var(--text-primary)]">
+      <h2 className="section-display-title font-display font-bold text-[var(--text-primary)]">
         {title}
       </h2>
 

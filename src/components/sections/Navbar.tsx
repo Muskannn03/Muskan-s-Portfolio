@@ -56,73 +56,64 @@ export function Navbar() {
       transition={{ duration: 0.45, ease: editorialEase }}
       className={`sticky top-0 z-50 w-full transition-all duration-300 ${
         scrolled
-          ? "border-b border-[var(--border)] bg-[var(--bg-primary)]/92 backdrop-blur-md"
-          : "border-b border-[var(--border)]/50 bg-[var(--bg-primary)]/75 backdrop-blur-sm"
+          ? "bg-[var(--bg-primary)]/92 shadow-[0_4px_20px_rgba(0,0,0,0.06)] backdrop-blur-md"
+          : "bg-[var(--bg-primary)]/85 backdrop-blur-sm"
       }`}
     >
       <nav
         aria-label="Primary navigation"
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-6 lg:px-8"
+        className="mx-auto flex h-18 max-w-6xl items-center justify-between px-5 sm:px-6 lg:px-8"
       >
-        {/* Left: Editorial MK. Masthead */}
+        {/* Left: Raised Neumorphic MK. Badge */}
         <a
           href="#home"
           aria-label="Muskan Kapri — Back to top"
-          className="group inline-flex items-baseline gap-2.5"
+          className="neu-btn inline-flex items-center gap-2 rounded-xl px-3.5 py-2"
         >
-          <span className="font-display text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+          <span className="font-display text-lg font-bold tracking-tight text-[var(--text-primary)]">
             MK<span className="text-[var(--accent-primary)]">.</span>
-          </span>
-          <span className="hidden font-mono-code text-[10px] tracking-[0.14em] uppercase text-[var(--text-muted)] sm:inline-block">
-            Mumbai, IN
           </span>
         </a>
 
-        {/* Center: Clean Editorial Links */}
-        <ul className="hidden items-center gap-7 md:flex">
+        {/* Center: Recessed Pill Navigation Track */}
+        <ul className="neu-inset-sm hidden items-center gap-1 rounded-2xl p-1.5 md:flex">
           {navLinks.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
-                  className={`group relative py-1.5 text-[13px] font-medium transition-colors duration-200 ${
+                  className={`relative block rounded-xl px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-200 ${
                     isActive
-                      ? "text-[var(--text-primary)]"
+                      ? "text-[var(--accent-primary)]"
                       : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   }`}
                 >
-                  <span>{item.label}</span>
-                  <span
-                    aria-hidden="true"
-                    className={`absolute right-0 -bottom-0.5 left-0 h-px origin-left bg-[var(--border-strong)] transition-transform duration-200 ${
-                      isActive ? "scale-x-0" : "scale-x-0 group-hover:scale-x-100"
-                    }`}
-                  />
                   {isActive && (
                     <motion.span
-                      layoutId="nav-active-underline"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute right-0 -bottom-0.5 left-0 h-[2px] bg-[var(--accent-primary)]"
+                      layoutId="neu-nav-active"
+                      transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                      className="neu-surface-sm absolute inset-0 -z-10 rounded-xl"
                     />
                   )}
+                  {item.label}
                 </a>
               </li>
             );
           })}
         </ul>
 
-        {/* Right: Theme Toggle & Resume */}
-        <div className="flex items-center gap-2.5">
+        {/* Right: Neumorphic Theme Toggle & Resume Button */}
+        <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={toggleTheme}
             aria-label={
               mounted && theme === "dark"
-                ? "Switch to warm paper theme"
-                : "Switch to dark espresso theme"
+                ? "Switch to light neumorphic mode"
+                : "Switch to dark neumorphic mode"
             }
-            className="flex h-9 w-9 items-center justify-center border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+            className="neu-btn flex h-10 w-10 items-center justify-center rounded-full text-[var(--text-secondary)] hover:text-[var(--accent-primary)]"
           >
             {mounted && theme === "dark" ? (
               <Sun className="h-4 w-4" />
@@ -134,10 +125,10 @@ export function Navbar() {
           <a
             href={siteConfig.resumePath}
             download="Muskan_Kapri_Resume.pdf"
-            className="editorial-offset-btn hidden items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-card)] px-3.5 py-2 text-xs font-semibold text-[var(--text-primary)] sm:inline-flex"
+            className="neu-btn-accent hidden items-center gap-1.5 px-4 py-2 text-xs font-semibold sm:inline-flex"
           >
             <span>Resume</span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
+            <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
 
           <button
@@ -145,14 +136,14 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="flex h-9 w-9 items-center justify-center border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)] md:hidden"
+            className="neu-btn flex h-10 w-10 items-center justify-center rounded-xl text-[var(--text-primary)] md:hidden"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
       </nav>
 
-      {/* Mobile Menu */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -160,9 +151,9 @@ export function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22 }}
-            className="overflow-hidden border-t border-[var(--border)] bg-[var(--bg-primary)] md:hidden"
+            className="overflow-hidden bg-[var(--bg-primary)] px-5 pb-5 md:hidden"
           >
-            <div className="mx-auto max-w-6xl space-y-1 px-5 py-4">
+            <div className="neu-surface mx-auto max-w-6xl space-y-1.5 p-3">
               {navLinks.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
@@ -170,10 +161,10 @@ export function Navbar() {
                     key={item.id}
                     href={`#${item.id}`}
                     onClick={() => setMobileOpen(false)}
-                    className={`flex items-center justify-between px-3 py-2.5 text-sm font-medium transition-colors ${
+                    className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                       isActive
-                        ? "border-l-2 border-[var(--accent-primary)] bg-[var(--bg-pill)] text-[var(--text-primary)]"
-                        : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+                        ? "neu-inset-sm text-[var(--accent-primary)]"
+                        : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                     }`}
                   >
                     <span>{item.label}</span>
@@ -185,10 +176,10 @@ export function Navbar() {
                   href={siteConfig.resumePath}
                   download="Muskan_Kapri_Resume.pdf"
                   onClick={() => setMobileOpen(false)}
-                  className="flex w-full items-center justify-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-card)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)]"
+                  className="neu-btn-accent flex w-full items-center justify-center gap-1.5 px-4 py-2.5 text-sm font-semibold"
                 >
                   <span>Download Resume</span>
-                  <ArrowUpRight className="h-4 w-4 text-[var(--accent-primary)]" />
+                  <ArrowUpRight className="h-4 w-4" />
                 </a>
               </div>
             </div>

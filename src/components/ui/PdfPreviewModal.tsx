@@ -41,7 +41,7 @@ export function PdfPreviewModal({ documentItem, onClose }: PdfPreviewModalProps)
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[85] flex items-center justify-center bg-black/75 p-3 backdrop-blur-sm sm:p-6"
+          className="fixed inset-0 z-[85] flex items-center justify-center bg-black/55 p-3 backdrop-blur-sm sm:p-6"
           onClick={onClose}
         >
           <motion.div
@@ -50,18 +50,18 @@ export function PdfPreviewModal({ documentItem, onClose }: PdfPreviewModalProps)
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             transition={{ duration: 0.2 }}
             onClick={(e) => e.stopPropagation()}
-            className="editorial-sheet flex h-[88vh] w-full max-w-4xl flex-col overflow-hidden shadow-2xl"
+            className="neu-surface flex h-[88vh] w-full max-w-4xl flex-col overflow-hidden p-4 sm:p-5"
           >
             {/* Header */}
-            <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] px-5 py-4 sm:px-6">
+            <div className="flex items-start justify-between gap-4 pb-4">
               <div className="flex items-start gap-3">
-                <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center border border-[var(--border)] bg-[var(--bg-secondary)] text-[var(--accent-primary)]">
+                <div className="neu-inset-sm mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-[var(--accent-primary)]">
                   <FileText className="h-4 w-4" />
                 </div>
                 <div>
                   <h3
                     id="pdf-modal-title"
-                    className="font-display text-base font-semibold text-[var(--text-primary)] sm:text-lg"
+                    className="font-display text-base font-bold text-[var(--text-primary)] sm:text-lg"
                   >
                     {documentItem.title}
                   </h3>
@@ -77,28 +77,28 @@ export function PdfPreviewModal({ documentItem, onClose }: PdfPreviewModalProps)
                 type="button"
                 onClick={onClose}
                 aria-label="Close document preview"
-                className="flex h-9 w-9 shrink-0 items-center justify-center border border-[var(--border)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                className="neu-btn flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             {/* Embedded PDF Viewer */}
-            <div className="relative flex-1 bg-neutral-900">
+            <div className="neu-inset relative flex-1 overflow-hidden rounded-2xl p-1.5">
               <iframe
                 title={documentItem.title}
                 src={`${documentItem.pdfPath}#view=FitH`}
-                className="h-full w-full border-0"
+                className="h-full w-full rounded-xl border-0 bg-neutral-900"
               />
             </div>
 
             {/* Footer Actions */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] px-5 py-3.5 sm:px-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-4">
               <div className="flex flex-wrap items-center gap-2.5">
                 <a
                   href={documentItem.pdfPath}
                   download
-                  className="inline-flex items-center gap-1.5 bg-[var(--text-primary)] px-3.5 py-2 text-xs font-medium text-[var(--bg-primary)] transition-opacity hover:opacity-90"
+                  className="neu-btn-accent inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium"
                 >
                   <Download className="h-3.5 w-3.5" />
                   <span>Download PDF</span>
@@ -108,7 +108,7 @@ export function PdfPreviewModal({ documentItem, onClose }: PdfPreviewModalProps)
                   href={documentItem.pdfPath}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-3.5 py-2 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)]"
+                  className="neu-btn inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[var(--text-primary)]"
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
                   <span>Open PDF Tab</span>
@@ -119,7 +119,7 @@ export function PdfPreviewModal({ documentItem, onClose }: PdfPreviewModalProps)
                     href={documentItem.credentialUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 border border-[var(--accent-secondary)]/40 bg-[var(--accent-secondary)]/10 px-3.5 py-2 text-xs font-medium text-[var(--accent-secondary)]"
+                    className="neu-btn inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[var(--accent-secondary)]"
                   >
                     <ExternalLink className="h-3.5 w-3.5" />
                     <span>Verify Online</span>
@@ -131,7 +131,7 @@ export function PdfPreviewModal({ documentItem, onClose }: PdfPreviewModalProps)
                     href={documentItem.driveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 border border-[var(--border)] px-3.5 py-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                    className="neu-btn inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[var(--text-secondary)]"
                   >
                     <ExternalLink className="h-3.5 w-3.5" />
                     <span>Google Drive</span>
@@ -142,7 +142,7 @@ export function PdfPreviewModal({ documentItem, onClose }: PdfPreviewModalProps)
               <button
                 type="button"
                 onClick={onClose}
-                className="border border-[var(--border)] px-3.5 py-2 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                className="neu-btn px-3.5 py-2 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               >
                 Close
               </button>

@@ -31,7 +31,7 @@ export function BackToTop() {
           exit={{ opacity: 0, y: 12 }}
           transition={{ duration: 0.2 }}
           aria-label="Back to top"
-          className="fixed right-5 bottom-5 z-40 flex h-10 w-10 items-center justify-center border border-[var(--border-strong)] bg-[var(--bg-card)] text-[var(--text-primary)] shadow-md transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] sm:right-8 sm:bottom-8"
+          className="neu-btn fixed right-5 bottom-5 z-40 flex h-11 w-11 items-center justify-center rounded-full text-[var(--text-primary)] hover:text-[var(--accent-primary)] sm:right-8 sm:bottom-8"
         >
           <ArrowUp className="h-4 w-4" />
         </motion.button>

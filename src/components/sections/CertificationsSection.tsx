@@ -15,7 +15,7 @@ import {
   PdfDocumentPreview,
   PdfPreviewModal,
 } from "@/components/ui/PdfPreviewModal";
-import { AnimatedDivider, editorialEase } from "@/components/ui/MotionPrimitives";
+import { editorialEase } from "@/components/ui/MotionPrimitives";
 
 export function CertificationsSection() {
   const [selectedDoc, setSelectedDoc] = useState<PdfDocumentPreview | null>(null);
@@ -25,8 +25,6 @@ export function CertificationsSection() {
       id="certifications"
       className="mx-auto max-w-6xl px-5 py-20 sm:px-6 sm:py-24 lg:px-8"
     >
-      <AnimatedDivider className="mb-14" />
-
       <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <SectionHeading
           identifier="06 / CERTIFICATIONS"
@@ -39,7 +37,7 @@ export function CertificationsSection() {
             href={siteConfig.certificatesFolderUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="editorial-offset-btn inline-flex w-fit items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-card)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)]"
+            className="neu-btn inline-flex w-fit items-center gap-2 px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)]"
           >
             <FolderOpen className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
             <span>Open Google Drive Folder</span>
@@ -48,8 +46,8 @@ export function CertificationsSection() {
         ) : null}
       </div>
 
-      {/* Ruled Editorial Certificate Archive */}
-      <div className="mt-12 border-t border-[var(--border)]">
+      {/* Tactile Neumorphic Credential Cards */}
+      <div className="mt-12 space-y-4">
         {certifications.map((cert, index) => (
           <motion.article
             key={cert.id}
@@ -61,11 +59,11 @@ export function CertificationsSection() {
               delay: index * 0.05,
               ease: editorialEase,
             }}
-            className="grid items-center gap-5 border-b border-[var(--border)] py-6 transition-colors hover:bg-[var(--bg-subtle)] lg:grid-cols-12 lg:px-3"
+            className="neu-surface grid items-center gap-5 p-5 sm:p-6 lg:grid-cols-12"
           >
             {/* Left Index + Category + Date */}
             <div className="flex items-center gap-4 lg:col-span-3">
-              <span className="font-mono-code text-xs font-semibold text-[var(--accent-primary)]">
+              <span className="neu-inset-sm flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-mono-code text-xs font-semibold text-[var(--accent-primary)]">
                 0{index + 1}
               </span>
               <div>
@@ -84,15 +82,15 @@ export function CertificationsSection() {
               <h3 className="font-display text-lg font-semibold text-[var(--text-primary)] sm:text-xl">
                 {cert.title}
               </h3>
-              <div className="mt-1 flex flex-wrap items-center gap-2.5 text-sm text-[var(--text-secondary)]">
+              <div className="mt-1.5 flex flex-wrap items-center gap-2.5 text-sm text-[var(--text-secondary)]">
                 <span>{cert.issuer}</span>
                 {cert.score ? (
-                  <span className="border border-[var(--accent-secondary)]/35 bg-[var(--accent-secondary)]/10 px-2 py-0.5 font-mono-code text-[11px] font-medium text-[var(--accent-secondary)]">
+                  <span className="neu-inset-sm rounded-full px-2.5 py-0.5 font-mono-code text-[11px] font-medium text-[var(--accent-secondary)]">
                     {cert.score}
                   </span>
                 ) : null}
                 {cert.credentialId ? (
-                  <span className="border border-[var(--border)] bg-[var(--bg-secondary)] px-2 py-0.5 font-mono-code text-[11px] text-[var(--text-muted)]">
+                  <span className="neu-inset-sm rounded-full px-2.5 py-0.5 font-mono-code text-[11px] text-[var(--text-muted)]">
                     ID: {cert.credentialId}
                   </span>
                 ) : null}
@@ -114,7 +112,7 @@ export function CertificationsSection() {
                         credentialUrl: cert.credentialUrl,
                       })
                     }
-                    className="inline-flex items-center gap-1.5 bg-[var(--text-primary)] px-3 py-1.5 text-xs font-medium text-[var(--bg-primary)] transition-opacity hover:opacity-90"
+                    className="neu-btn-accent inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold"
                   >
                     <Eye className="h-3.5 w-3.5" />
                     <span>Preview PDF</span>
@@ -123,7 +121,7 @@ export function CertificationsSection() {
                   <a
                     href={cert.pdfPath}
                     download
-                    className="inline-flex items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
+                    className="neu-btn inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[var(--text-primary)]"
                   >
                     <Download className="h-3.5 w-3.5" />
                     <span>PDF</span>
@@ -136,7 +134,7 @@ export function CertificationsSection() {
                   href={cert.credentialUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 border-b border-[var(--accent-primary)] pb-0.5 font-mono-code text-[11px] font-medium text-[var(--accent-primary)]"
+                  className="neu-btn inline-flex items-center gap-1 px-3 py-2 font-mono-code text-[11px] font-medium text-[var(--accent-primary)]"
                 >
                   <span>Verify</span>
                   <ExternalLink className="h-3 w-3" />

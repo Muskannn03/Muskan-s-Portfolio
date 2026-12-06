@@ -17,7 +17,6 @@ import {
 import { siteConfig } from "@/data/portfolio";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import {
-  AnimatedDivider,
   editorialEase,
   MagneticWrapper,
 } from "@/components/ui/MotionPrimitives";
@@ -133,8 +132,6 @@ export function ContactSection() {
       id="contact"
       className="mx-auto max-w-6xl px-5 py-20 sm:px-6 sm:py-24 lg:px-8"
     >
-      <AnimatedDivider className="mb-14" />
-
       <SectionHeading
         identifier="08 / CONTACT"
         title="Let's Build Something Meaningful."
@@ -148,37 +145,37 @@ export function ContactSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.5, ease: editorialEase }}
-          className="flex flex-col justify-between space-y-8 lg:col-span-5"
+          className="flex flex-col justify-between space-y-6 lg:col-span-5"
         >
-          <div>
+          <div className="neu-surface p-6">
             <p className="font-mono-code text-[10px] font-medium tracking-[0.16em] uppercase text-[var(--text-muted)]">
               Direct Email
             </p>
             <a
               href={`mailto:${siteConfig.email}`}
-              className="group mt-2 inline-flex items-center gap-2 font-display text-2xl font-semibold tracking-tight text-[var(--text-primary)] transition-colors hover:text-[var(--accent-primary)]"
+              className="group mt-2 inline-flex items-center gap-2 font-display text-xl font-bold tracking-tight text-[var(--text-primary)] transition-colors hover:text-[var(--accent-primary)] sm:text-2xl"
             >
               <span className="break-all">{siteConfig.email}</span>
               <ArrowUpRight className="h-5 w-5 shrink-0 text-[var(--accent-primary)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
-          </div>
 
-          <div className="space-y-4 border-t border-[var(--border)] pt-6">
-            <div className="flex items-center gap-3 text-sm text-[var(--text-secondary)]">
-              <MapPin className="h-4 w-4 shrink-0 text-[var(--accent-primary)]" />
-              <span>{siteConfig.location}</span>
+            <div className="mt-6 space-y-3">
+              <div className="neu-inset-sm flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-[var(--text-secondary)]">
+                <MapPin className="h-4 w-4 shrink-0 text-[var(--accent-primary)]" />
+                <span>{siteConfig.location}</span>
+              </div>
+              <a
+                href={`tel:${siteConfig.phone.replace(/\s+/g, "")}`}
+                className="neu-inset-sm flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
+              >
+                <Phone className="h-4 w-4 shrink-0 text-[var(--accent-secondary)]" />
+                <span>{siteConfig.phone}</span>
+              </a>
             </div>
-            <a
-              href={`tel:${siteConfig.phone.replace(/\s+/g, "")}`}
-              className="flex items-center gap-3 text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
-            >
-              <Phone className="h-4 w-4 shrink-0 text-[var(--accent-secondary)]" />
-              <span>{siteConfig.phone}</span>
-            </a>
           </div>
 
-          <div className="border-t border-[var(--border)] pt-6">
-            <p className="mb-3.5 font-mono-code text-[10px] font-medium tracking-[0.16em] uppercase text-[var(--text-muted)]">
+          <div className="neu-surface p-6">
+            <p className="mb-4 font-mono-code text-[10px] font-medium tracking-[0.16em] uppercase text-[var(--text-muted)]">
               Social Profiles
             </p>
             <div className="flex flex-wrap gap-3">
@@ -188,7 +185,7 @@ export function ContactSection() {
                     href={siteConfig.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="editorial-offset-btn inline-flex items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-card)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)]"
+                    className="neu-btn inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)]"
                   >
                     <Linkedin className="h-4 w-4 text-[var(--accent-secondary)]" />
                     <span>LinkedIn</span>
@@ -203,7 +200,7 @@ export function ContactSection() {
                     href={siteConfig.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="editorial-offset-btn inline-flex items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-card)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)]"
+                    className="neu-btn inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)]"
                   >
                     <Github className="h-4 w-4 text-[var(--text-primary)]" />
                     <span>GitHub</span>
@@ -215,20 +212,20 @@ export function ContactSection() {
           </div>
         </motion.div>
 
-        {/* Right: Tactile Paper & Ink Contact Form */}
+        {/* Right: Neumorphic Contact Form with Recessed Inputs */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.5, delay: 0.08, ease: editorialEase }}
-          className="editorial-sheet p-6 sm:p-8 lg:col-span-7"
+          className="neu-surface p-6 sm:p-8 lg:col-span-7"
         >
           <form onSubmit={handleSubmit} noValidate className="space-y-5">
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="mb-1.5 block font-mono-code text-[11px] font-medium tracking-wider uppercase text-[var(--text-secondary)]"
+                  className="mb-2 block font-mono-code text-[11px] font-medium tracking-wider uppercase text-[var(--text-secondary)]"
                 >
                   Name
                 </label>
@@ -241,7 +238,7 @@ export function ContactSection() {
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="Your name"
                   aria-invalid={Boolean(errors.name)}
-                  className="w-full border border-[var(--border)] bg-[var(--bg-secondary)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
+                  className="neu-inset-sm w-full rounded-xl px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
                 />
                 {errors.name ? (
                   <p className="mt-1.5 text-xs text-rose-600 dark:text-rose-400">
@@ -253,7 +250,7 @@ export function ContactSection() {
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="mb-1.5 block font-mono-code text-[11px] font-medium tracking-wider uppercase text-[var(--text-secondary)]"
+                  className="mb-2 block font-mono-code text-[11px] font-medium tracking-wider uppercase text-[var(--text-secondary)]"
                 >
                   Email
                 </label>
@@ -266,7 +263,7 @@ export function ContactSection() {
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="you@example.com"
                   aria-invalid={Boolean(errors.email)}
-                  className="w-full border border-[var(--border)] bg-[var(--bg-secondary)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
+                  className="neu-inset-sm w-full rounded-xl px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
                 />
                 {errors.email ? (
                   <p className="mt-1.5 text-xs text-rose-600 dark:text-rose-400">
@@ -279,7 +276,7 @@ export function ContactSection() {
             <div>
               <label
                 htmlFor="contact-subject"
-                className="mb-1.5 block font-mono-code text-[11px] font-medium tracking-wider uppercase text-[var(--text-secondary)]"
+                className="mb-2 block font-mono-code text-[11px] font-medium tracking-wider uppercase text-[var(--text-secondary)]"
               >
                 Subject
               </label>
@@ -291,7 +288,7 @@ export function ContactSection() {
                 onChange={(e) => setForm({ ...form, subject: e.target.value })}
                 placeholder="Project collaboration, role, or inquiry"
                 aria-invalid={Boolean(errors.subject)}
-                className="w-full border border-[var(--border)] bg-[var(--bg-secondary)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
+                className="neu-inset-sm w-full rounded-xl px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
               />
               {errors.subject ? (
                 <p className="mt-1.5 text-xs text-rose-600 dark:text-rose-400">
@@ -303,7 +300,7 @@ export function ContactSection() {
             <div>
               <label
                 htmlFor="contact-message"
-                className="mb-1.5 block font-mono-code text-[11px] font-medium tracking-wider uppercase text-[var(--text-secondary)]"
+                className="mb-2 block font-mono-code text-[11px] font-medium tracking-wider uppercase text-[var(--text-secondary)]"
               >
                 Message
               </label>
@@ -315,7 +312,7 @@ export function ContactSection() {
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
                 placeholder="Tell me about your idea, role, or project..."
                 aria-invalid={Boolean(errors.message)}
-                className="w-full resize-y border border-[var(--border)] bg-[var(--bg-secondary)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
+                className="neu-inset w-full resize-y rounded-2xl px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
               />
               {errors.message ? (
                 <p className="mt-1.5 text-xs text-rose-600 dark:text-rose-400">
@@ -327,11 +324,7 @@ export function ContactSection() {
             {statusMessage ? (
               <div
                 role="status"
-                className={`border p-4 text-sm ${
-                  statusMessage.type === "success"
-                    ? "border-[var(--accent-secondary)] bg-[var(--accent-secondary)]/10 text-[var(--text-primary)]"
-                    : "border-[var(--accent-primary)] bg-[var(--bg-pill)] text-[var(--text-primary)]"
-                }`}
+                className="neu-inset-sm rounded-xl p-4 text-sm text-[var(--text-primary)]"
               >
                 <div className="flex items-start gap-2.5">
                   {statusMessage.type === "success" ? (
@@ -344,7 +337,7 @@ export function ContactSection() {
                     {statusMessage.type === "unconfigured" ? (
                       <a
                         href={mailtoHref}
-                        className="inline-flex items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
+                        className="neu-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[var(--accent-primary)]"
                       >
                         <Mail className="h-3.5 w-3.5" />
                         <span>Open Email Client ({siteConfig.email})</span>
@@ -360,7 +353,7 @@ export function ContactSection() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="editorial-offset-btn inline-flex items-center gap-2 border border-[var(--text-primary)] bg-[var(--text-primary)] px-6 py-3 text-sm font-semibold text-[var(--bg-primary)] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="neu-btn-accent inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {submitting ? (
                     <>

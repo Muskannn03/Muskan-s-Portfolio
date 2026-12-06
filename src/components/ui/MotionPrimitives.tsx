@@ -2,10 +2,14 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import {
+  animate,
   motion,
+  useInView,
   useMotionValue,
+  useReducedMotion,
   useScroll,
   useSpring,
+  useTransform,
   type Variants,
 } from "framer-motion";
 
@@ -65,6 +69,126 @@ export function AnimatedDivider({ className = "" }: { className?: string }) {
       transition={{ duration: 0.7, ease: editorialEase }}
       className={`h-px w-full origin-left bg-[var(--border)] ${className}`}
     />
+  );
+}
+
+interface AnimatedCounterProps {
+  value: number;
+  decimals?: number;
+  suffix?: string;
+  prefix?: string;
+}
+
+export function AnimatedCounter({
+  value,
+  decimals = 0,
+  suffix = "",
+  prefix = "",
+}: AnimatedCounterProps) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-40px" });
+  const prefersReduced = useReducedMotion();
+  const [display, setDisplay] = useState(() =>
+    decimals > 0 ? value.toFixed(decimals) : String(Math.round(value))
+  );
+
+  useEffect(() => {
+    if (!inView || prefersReduced) {
+      setDisplay(decimals > 0 ? value.toFixed(decimals) : String(Math.round(value)));
+      return;
+    }
+
+    const controls = animate(0, value, {
+      duration: 1.05,
+      ease: editorialEase,
+      onUpdate: (latest) => {
+        setDisplay(
+          decimals > 0 ? latest.toFixed(decimals) : String(Math.round(latest))
+        );
+      },
+    });
+
+    return () => controls.stop();
+  }, [inView, value, decimals, prefersReduced]);
+
+  return (
+    <span ref={ref} className="tabular-nums">
+      {prefix}
+      {display}
+      {suffix}
+    </span>
+  );
+}
+
+export function ScrollTimelineTrack({
+  containerRef,
+  className = "",
+}: {
+  containerRef: React.RefObject<HTMLElement | null>;
+  className?: string;
+}) {
+  const prefersReduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start 78%", "end 62%"],
+  });
+  const scaleY = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  });
+
+  return (
+    <div
+      aria-hidden="true"
+      className={`absolute top-2 bottom-2 w-px bg-[var(--border)] ${className}`}
+    >
+      <motion.div
+        style={prefersReduced ? undefined : { scaleY }}
+        className="h-full w-full origin-top bg-[var(--accent-primary)]"
+      />
+    </div>
+  );
+}
+
+const tickerItems = [
+  "Full-Stack Engineering",
+  "Next.js & TypeScript",
+  "Spring Boot & REST APIs",
+  "PostgreSQL & Prisma",
+  "RAG & Local AI (Ollama)",
+  "Responsive UI Architecture",
+];
+
+export function ScrollCapabilityTicker() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const prefersReduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "end start"],
+  });
+  const x = useTransform(scrollYProgress, [0, 1], ["2%", "-14%"]);
+
+  return (
+    <div
+      ref={containerRef}
+      aria-hidden="true"
+      className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8"
+    >
+      <div className="neu-inset overflow-hidden py-3.5">
+        <motion.div
+          style={prefersReduced ? undefined : { x }}
+          className="flex w-max items-center gap-8 whitespace-nowrap px-4 font-mono-code text-xs tracking-[0.14em] uppercase text-[var(--text-secondary)]"
+        >
+          {[...tickerItems, ...tickerItems].map((item, idx) => (
+            <React.Fragment key={`${item}-${idx}`}>
+              <span className="font-medium text-[var(--text-primary)]">{item}</span>
+              <span className="text-[var(--accent-primary)]">/</span>
+            </React.Fragment>
+          ))}
+        </motion.div>
+      </div>
+    </div>
   );
 }
 
@@ -182,4 +306,3 @@ export function TiltCard({
     </motion.div>
   );
 }
-

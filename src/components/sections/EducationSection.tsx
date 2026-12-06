@@ -5,19 +5,19 @@ import { motion } from "framer-motion";
 import { BookOpen, GraduationCap } from "lucide-react";
 import { educationList } from "@/data/portfolio";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { AnimatedDivider, editorialEase } from "@/components/ui/MotionPrimitives";
+import { editorialEase } from "@/components/ui/MotionPrimitives";
 
 export function EducationSection() {
   const primaryEdu = educationList[0];
   const secondaryEdu = educationList.slice(1);
+
+  const renderScore = (scoreValue: string) => scoreValue;
 
   return (
     <section
       id="education"
       className="mx-auto max-w-6xl px-5 py-20 sm:px-6 sm:py-24 lg:px-8"
     >
-      <AnimatedDivider className="mb-14" />
-
       <SectionHeading
         identifier="05 / EDUCATION"
         title="My Academic Journey."
@@ -28,15 +28,15 @@ export function EducationSection() {
         {/* Left: Primary B.E. Degree Feature Sheet */}
         {primaryEdu ? (
           <motion.article
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.5, ease: editorialEase }}
-            className="editorial-sheet flex flex-col justify-between p-6 sm:p-8 lg:col-span-7"
+            className="neu-surface flex flex-col justify-between p-6 sm:p-8 lg:col-span-7"
           >
             <div>
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-4">
-                <span className="inline-flex items-center gap-2 font-mono-code text-xs font-medium text-[var(--accent-primary)]">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                <span className="neu-inset-sm inline-flex items-center gap-2 rounded-full px-3.5 py-1 font-mono-code text-xs font-medium text-[var(--accent-primary)]">
                   <GraduationCap className="h-4 w-4" />
                   {primaryEdu.period}
                 </span>
@@ -54,30 +54,38 @@ export function EducationSection() {
                 {primaryEdu.degree}
               </p>
 
-              <div className="mt-6 inline-block border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-5 py-3">
+              <div className="neu-inset mt-6 inline-block rounded-2xl px-5 py-3.5">
                 <p className="font-mono-code text-[10px] tracking-[0.14em] uppercase text-[var(--text-muted)]">
                   {primaryEdu.scoreLabel}
                 </p>
-                <p className="mt-0.5 font-display text-3xl font-bold text-[var(--text-primary)]">
-                  {primaryEdu.scoreValue}
+                <p className="mt-0.5 font-display text-3xl font-bold tabular-nums text-[var(--accent-primary)]">
+                  {renderScore(primaryEdu.scoreValue)}
                 </p>
               </div>
             </div>
 
             {primaryEdu.coursework && primaryEdu.coursework.length > 0 ? (
-              <div className="mt-8 border-t border-[var(--border)] pt-5">
+              <div className="mt-8 pt-2">
                 <div className="mb-3 flex items-center gap-2 font-mono-code text-[11px] tracking-[0.14em] uppercase text-[var(--text-muted)]">
                   <BookOpen className="h-3.5 w-3.5 text-[var(--accent-secondary)]" />
                   <span>Relevant Coursework</span>
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  {primaryEdu.coursework.map((course) => (
-                    <span
+                <div className="flex flex-wrap gap-2.5">
+                  {primaryEdu.coursework.map((course, cIdx) => (
+                    <motion.span
                       key={course}
-                      className="border border-[var(--border)] bg-[var(--bg-primary)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)]"
+                      initial={{ opacity: 0, y: 8 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, margin: "-40px" }}
+                      transition={{
+                        duration: 0.35,
+                        delay: 0.1 + cIdx * 0.05,
+                        ease: editorialEase,
+                      }}
+                      className="neu-surface-sm rounded-xl px-3.5 py-1.5 text-xs font-medium text-[var(--text-primary)]"
                     >
                       {course}
-                    </span>
+                    </motion.span>
                   ))}
                 </div>
               </div>
@@ -85,7 +93,7 @@ export function EducationSection() {
           </motion.article>
         ) : null}
 
-        {/* Right: HSC & SSC Ledger */}
+        {/* Right: HSC & SSC Cards */}
         <div className="flex flex-col gap-6 lg:col-span-5">
           {secondaryEdu.map((edu, index) => (
             <motion.article
@@ -95,10 +103,10 @@ export function EducationSection() {
               viewport={{ once: true, margin: "-60px" }}
               transition={{
                 duration: 0.45,
-                delay: 0.08 + index * 0.06,
+                delay: 0.08 + index * 0.08,
                 ease: editorialEase,
               }}
-              className="editorial-sheet flex flex-1 flex-col justify-between p-6"
+              className="neu-surface flex flex-1 flex-col justify-between p-6"
             >
               <div>
                 <p className="font-mono-code text-[11px] font-medium text-[var(--accent-secondary)]">
@@ -112,12 +120,12 @@ export function EducationSection() {
                 </p>
               </div>
 
-              <div className="mt-6 flex items-baseline justify-between border-t border-[var(--border)] pt-4">
+              <div className="neu-inset-sm mt-6 flex items-baseline justify-between rounded-xl px-4 py-3">
                 <span className="font-mono-code text-[11px] tracking-wider uppercase text-[var(--text-muted)]">
                   {edu.scoreLabel}
                 </span>
-                <span className="font-display text-2xl font-bold text-[var(--text-primary)]">
-                  {edu.scoreValue}
+                <span className="font-display text-2xl font-bold tabular-nums text-[var(--accent-primary)]">
+                  {renderScore(edu.scoreValue)}
                 </span>
               </div>
             </motion.article>

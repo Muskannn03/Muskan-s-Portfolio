@@ -21,7 +21,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const stored = window.localStorage.getItem("mk-atelier-theme") as Theme | null;
+    const stored = window.localStorage.getItem("mk-neu-theme") as Theme | null;
     const initialTheme: Theme = stored === "dark" ? "dark" : "light";
     setTheme(initialTheme);
     document.documentElement.classList.remove("dark", "light");
@@ -34,7 +34,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       const next: Theme = prev === "light" ? "dark" : "light";
       document.documentElement.classList.remove("dark", "light");
       document.documentElement.classList.add(next);
-      window.localStorage.setItem("mk-atelier-theme", next);
+      window.localStorage.setItem("mk-neu-theme", next);
       return next;
     });
   };
